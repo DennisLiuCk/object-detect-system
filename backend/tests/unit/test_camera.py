@@ -113,7 +113,7 @@ class TestCameraService:
         camera.fps = 29.97
 
         fps = camera.get_fps()
-        assert fps == 30.0  # 四捨五入到兩位小數
+        assert fps == 29.97  # 四捨五入到兩位小數
 
     @patch('app.services.camera.cv2.VideoCapture')
     @patch('app.services.camera.time.sleep')

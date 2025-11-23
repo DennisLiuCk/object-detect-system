@@ -1,12 +1,16 @@
 """測試配置和共用 fixtures"""
 import pytest
 import os
+import sys
 import tempfile
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from fastapi.testclient import TestClient
+from unittest.mock import MagicMock
 
-from app.main import app
+# Mock ultralytics 模組以避免真實導入（用於 API 測試）
+sys.modules['ultralytics'] = MagicMock()
+
 from app.models.detection import Base, get_db
 
 
@@ -42,6 +46,9 @@ def test_db():
 @pytest.fixture(scope="function")
 def client(test_db):
     """創建測試客戶端 fixture"""
+    # 延遲導入 app，避免在不需要時加載所有依賴
+    from app.main import app
+
     def override_get_db():
         try:
             yield test_db
